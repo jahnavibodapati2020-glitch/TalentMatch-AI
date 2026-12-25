@@ -7,7 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 COPY backend/requirements-api.txt .
-RUN pip install --no-cache-dir -r requirements-api.txt \
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requirements-api.txt \
     && useradd --create-home appuser \
     && mkdir -p /app/uploads /app/model-cache \
     && chown -R appuser:appuser /app

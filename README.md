@@ -38,6 +38,7 @@ Requirements: Python 3.12, Node.js 22, and MySQL 8 or later.
 
    ```powershell
    Set-Location backend
+   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
    python -m pip install -r requirements-api.txt
    python app.py
    ```
