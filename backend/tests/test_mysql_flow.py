@@ -147,7 +147,11 @@ class MySQLRecruitmentFlowTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 201, response.get_json())
         self.application_id = response.get_json()["application_id"]
-        self.assertEqual(response.get_json()["match"]["score"], 100)
+        match = response.get_json()["match"]
+        self.assertGreaterEqual(match["score"], 0)
+        self.assertLessEqual(match["score"], 100)
+        self.assertCountEqual(match["matched_skills"], ["Python", "SQL"])
+        self.assertEqual(match["missing_skills"], [])
 
         response = self.client.post(
             f"/api/jobs/{self.job_id}/apply",
@@ -169,7 +173,11 @@ class MySQLRecruitmentFlowTests(unittest.TestCase):
             headers=self._authorization(self.recruiter_token)
         )
         self.assertEqual(response.status_code, 200, response.get_json())
-        self.assertEqual(response.get_json()[0]["status"], "Shortlisted")
+        applicant = response.get_json()[0]
+        self.assertEqual(applicant["status"], "Shortlisted")
+        self.assertEqual(float(applicant["skill_coverage"]), 100)
+        for field in ("tfidf_score", "semantic_score", "explanation"):
+            self.assertIsNotNone(applicant[field])
 
         response = self.client.get(
             "/api/analytics",
