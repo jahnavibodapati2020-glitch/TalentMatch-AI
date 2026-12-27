@@ -1,3 +1,5 @@
+
+import os
 from contextlib import contextmanager
 
 import mysql.connector
@@ -5,18 +7,29 @@ from config import Config
 
 
 def get_db_connection():
-    return mysql.connector.connect(
-        host=Config.DB_HOST,
-        user=Config.DB_USER,
-        password=Config.DB_PASSWORD,
-        database=Config.DB_NAME
-    )
+    connection_settings = {
+        "host": Config.DB_HOST,
+        "port": Config.DB_PORT,
+        "user": Config.DB_USER,
+        "password": Config.DB_PASSWORD,
+        "database": Config.DB_NAME
+    }
+
+    # Enable SSL for cloud databases, including TiDB.
+    if Config.DB_HOST not in ("localhost", "127.0.0.1"):
+        connection_settings.update({
+            "ssl_ca": Config.DB_SSL_CA,
+            "ssl_verify_cert": True
+        })
+
+    return mysql.connector.connect(**connection_settings)
 
 
 @contextmanager
 def database_cursor(dictionary=False):
     connection = get_db_connection()
     cursor = None
+
     try:
         cursor = connection.cursor(dictionary=dictionary)
         yield connection, cursor
