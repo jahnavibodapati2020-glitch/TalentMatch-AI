@@ -9,10 +9,11 @@ class Config:
     DB_PASSWORD = os.getenv("DB_PASSWORD", "")
     DB_NAME = os.getenv("DB_NAME", "talentmatch_db")
     SECRET_KEY = os.getenv("SECRET_KEY")
-   FRONTEND_ORIGIN = os.getenv(
-    "FRONTEND_ORIGIN",
-    "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,https://talent-match-ai-9m58.vercel.app,https://talent-match-ai-9m58-bfk8otmlp-janu-1757.vercel.app"
+    FRONTEND_ORIGIN = os.getenv(
+        "FRONTEND_ORIGIN",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,https://talent-match-ai-9m58.vercel.app,https://talent-match-ai-9m58-bfk8otmlp-janu-1757.vercel.app"
 )
+  
     UPLOAD_FOLDER = os.getenv(
         "UPLOAD_FOLDER",
         os.path.join(os.path.dirname(__file__), "uploads")
