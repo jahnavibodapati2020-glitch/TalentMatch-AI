@@ -12,13 +12,18 @@ def get_db_connection():
         "port": Config.DB_PORT,
         "user": Config.DB_USER,
         "password": Config.DB_PASSWORD,
-        "database": Config.DB_NAME
+        "database": Config.DB_NAME,
+        "use_pure": True
     }
 
-    # Enable SSL for cloud databases, including TiDB.
     if Config.DB_HOST not in ("localhost", "127.0.0.1"):
         print("SSL certificate path:", Config.DB_SSL_CA)
         print("SSL certificate exists:", os.path.isfile(Config.DB_SSL_CA))
+
+        if not os.path.isfile(Config.DB_SSL_CA):
+            raise FileNotFoundError(
+                f"SSL certificate not found: {Config.DB_SSL_CA}"
+            )
 
         connection_settings.update({
             "ssl_ca": Config.DB_SSL_CA,
