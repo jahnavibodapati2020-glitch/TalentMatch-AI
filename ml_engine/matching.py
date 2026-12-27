@@ -2,7 +2,7 @@
 import re
 from functools import lru_cache
 
-from sentence_transformers import SentenceTransformer
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -37,6 +37,7 @@ def extract_skills(text, skill_list):
 
 @lru_cache(maxsize=1)
 def load_semantic_model():
+    from sentence_transformers import SentenceTransformer
     return SentenceTransformer("all-MiniLM-L6-v2")
 
 
