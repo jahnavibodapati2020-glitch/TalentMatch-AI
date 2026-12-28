@@ -1,128 +1,261 @@
-# TalentMatch AI
+# TalentMatch AI 🚀
 
-TalentMatch is a React and Flask recruitment application backed by MySQL. It
-supports separate applicant and recruiter accounts, job management, PDF resume
-applications, skill matching, application decisions, and recruiter analytics.
+### AI-Powered Recruitment and Resume Matching Platform
 
-## Local setup
+TalentMatch AI is a full-stack recruitment platform designed to connect applicants with suitable job opportunities through intelligent resume analysis and job matching.
 
-Requirements: Python 3.12, Node.js 22, and MySQL 8 or later.
+The application provides separate applicant and recruiter accounts, job management, PDF resume uploads, AI-based skill matching, application tracking, and recruitment analytics.
 
-1. Create the database and tables:
+## 🌐 Live Demo
 
-   ```powershell
-   cmd /c "mysql -u root -p < database\schema.sql"
-   ```
+| Resource | Link |
+|---|---|
+| Live Application | [TalentMatch AI](https://talent-match-ai-9m58.vercel.app/applicant) |
+| Backend API | [Render Backend](https://talentmatch-ai-bakend.onrender.com) |
+| GitHub Repository | [TalentMatch AI on GitHub](https://github.com/jahnavibodapati2020-glitch/TalentMatch-AI) |
 
-   For an existing database, apply the migrations in order. If the database
-   predates recruitment features, run:
+## 📸 Application Screenshots
 
-   ```powershell
-   cmd /c "mysql -u root -p < database\migrations\002_recruitment_features.sql"
-   cmd /c "mysql -u root -p < database\migrations\003_ai_match_analysis.sql"
-   ```
+### 1. Landing Page
 
-   If migration 002 was already applied, run only migration 003.
+![TalentMatch AI Landing Page](screenshots/landing-page.png)
 
-2. Configure the backend:
+### 2. Applicant Dashboard
 
-   ```powershell
-   Copy-Item backend\.env.example backend\.env
-   ```
+![Applicant Dashboard](screenshots/applicant-dashboard.png)
 
-   Set the database credentials and generate a unique `SECRET_KEY`, for
-   example with `python -c "import secrets; print(secrets.token_urlsafe(48))"`.
-   Do not commit `.env` or reuse the example values.
+### 3. Recruiter Dashboard
 
-3. Install and run the API:
+![Recruiter Dashboard](screenshots/recruiter-dashboard.png)
 
-   ```powershell
-   Set-Location backend
-   python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-   python -m pip install -r requirements-api.txt
-   python app.py
-   ```
+## ✨ Key Features
 
-   The API listens on `http://127.0.0.1:5000`.
+### 👩‍💻 Applicant Module
+- Separate applicant registration and login.
+- Browse available job opportunities.
+- Search jobs, recruiters, and skills.
+- Upload PDF resumes and apply for jobs.
+- View resume matching scores and skill analysis.
+- Track application status.
 
-4. In a second terminal, install and run the frontend:
+### 🏢 Recruiter Module
+- Separate recruiter registration and login.
+- Create, edit, and manage job postings.
+- View applicants for posted jobs.
+- Review applicant resumes and matching results.
+- View matched and missing skills.
+- Accept or reject applications.
+- Access recruitment analytics and applicant statistics.
 
-   ```powershell
-   Set-Location frontend
-   npm ci
-   npm run dev
-   ```
+### 🤖 AI-Powered Resume Matching
+- Extract text from PDF resumes.
+- Preprocess resume and job description text.
+- Identify relevant skills.
+- Apply TF-IDF and semantic similarity techniques.
+- Calculate skill coverage and matching scores.
+- Generate matching explanations for recruiter review.
 
-   The frontend listens on `http://localhost:5173`. Set
-   `VITE_API_BASE_URL` only if the API is hosted somewhere other than
-   `http://127.0.0.1:5000/api`.
+## 🛠️ Technology Stack
 
-## Features
+| Category | Technologies |
+|---|---|
+| Frontend | React, JavaScript, Tailwind CSS |
+| Backend | Python, Flask |
+| API | REST APIs |
+| Database | MySQL, TiDB Cloud |
+| Machine Learning | Scikit-learn |
+| NLP | TF-IDF, Sentence Transformers |
+| PDF Processing | PyMuPDF |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
+| Version Control | Git, GitHub |
+| CI/CD | GitHub Actions |
 
-- Recruiter-owned job creation, editing, listing, and soft deletion.
-- Applicant applications and recruiter decisions persisted in MySQL.
-- PDF-only resume upload, limited to 5 MB and 50 pages. Files are stored under
-  `backend\uploads` for local runs and in a persistent Docker volume for
-  Compose runs.
-- Resume text extraction and a transparent exact-skill match score with
-  matched and missing skills. Scanned/image-only PDFs are not OCR processed.
-- Hybrid TF-IDF and semantic resume matching, with skill coverage and a saved
-  explanation for recruiter review.
-- Recruiter analytics for applicant status, per-job applicant counts, and
-  average skill-match scores.
-- Signed bearer tokens expire after eight hours. API routes enforce account
-  roles and recruiter ownership; CORS origins are configurable.
+## 🏗️ System Architecture
 
-The first resume match in a fresh environment loads the
-`all-MiniLM-L6-v2` Sentence Transformers model. The backend needs outbound
-HTTPS access to Hugging Face on first use. Compose stores the downloaded model
-in a persistent volume so backend container restarts can reuse it.
+```text
+             Applicants / Recruiters
+                       |
+                       v
+                React Frontend
+                   (Vercel)
+                       |
+                    REST API
+                       |
+                       v
+                 Flask Backend
+                   (Render)
+                       |
+               +-------+-------+
+               |               |
+               v               v
+          TiDB Cloud       AI Matching
+           Database          Engine
+                               |
+                      +--------+--------+
+                      |                 |
+                      v                 v
+                  TF-IDF          Sentence
+                Similarity       Transformers
+                      |                 |
+                      +--------+--------+
+                               |
+                               v
+                       Matching Results
+```
 
-## Tests and builds
+## 🔍 Resume Matching Workflow
+
+1. Applicant uploads a PDF resume.
+2. Backend extracts text from the uploaded resume.
+3. Resume text is cleaned and processed.
+4. Relevant skills are extracted.
+5. Resume content is compared with the job description.
+6. TF-IDF and semantic similarity techniques are applied.
+7. Matching scores, skill coverage, and explanations are generated.
+8. Recruiters can review the matching results and make application decisions.
+
+## 🔐 Security and Validation
+
+- Signed bearer-token authentication with eight-hour expiration.
+- Role-based API access for applicants and recruiters.
+- Recruiter ownership validation for job management.
+- Configurable CORS origins.
+- Environment-based storage of sensitive credentials.
+- PDF-only resume uploads with a 5 MB and 50-page limit.
+- SSL-secured cloud database connections.
+
+## ⚙️ Local Setup
+
+### Requirements
+
+- Python 3.12
+- Node.js 22
+- MySQL 8 or compatible database
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/jahnavibodapati2020-glitch/TalentMatch-AI.git
+cd TalentMatch-AI
+```
+
+### 2. Set up the database
+
+Create the database and tables:
+
+```bash
+mysql -u root -p < database/schema.sql
+```
+
+For an existing database, apply the migrations in order:
+
+```bash
+mysql -u root -p < database/migrations/002_recruitment_features.sql
+mysql -u root -p < database/migrations/003_ai_match_analysis.sql
+```
+
+If migration 002 has already been applied, run only migration 003.
+
+### 3. Configure the backend
+
+From the project root:
 
 ```powershell
-Set-Location backend
-python -m unittest discover -s tests -v
+Copy-Item backend/.env.example backend/.env
+```
 
-Set-Location ..\frontend
+Configure the database credentials and generate a unique secret key:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Keep your `.env` file and credentials private. Never commit secrets to GitHub.
+
+### 4. Install and run the backend
+
+```bash
+cd backend
+
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+python -m pip install -r requirements-api.txt
+
+python app.py
+```
+
+Backend API:
+
+`http://127.0.0.1:5000`
+
+### 5. Install and run the frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+
+npm ci
+
+npm run dev
+```
+
+Frontend:
+
+`http://localhost:5173`
+
+Set `VITE_API_BASE_URL` if your API is hosted at a different location.
+
+## 🧪 Tests and Builds
+
+### Backend Tests
+
+```bash
+cd backend
+python -m unittest discover -s tests -v
+```
+
+### Frontend Lint and Build
+
+```bash
+cd frontend
 npm run lint
 npm run build
 ```
 
-GitHub Actions runs the backend tests and frontend lint/build for pushes and
-pull requests.
+GitHub Actions is configured to run backend tests and frontend lint/build checks on pushes and pull requests.
 
-## Docker deployment
+## 🚀 Deployment
 
-Copy `.env.example` to `.env`, replace every placeholder with strong unique
-values, set `FRONTEND_ORIGIN` to the browser-visible frontend origin, then
-run:
+TalentMatch AI is deployed using cloud services:
 
-```powershell
-docker compose up --build -d
-```
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend API | Render |
+| Cloud Database | TiDB Cloud |
 
-The app is served at `http://localhost:8080` by default. MySQL data and uploaded
-resumes use persistent Docker volumes. The initial schema is applied only when
-the MySQL data volume is first created. For existing volumes, apply the SQL
-migrations `002_recruitment_features.sql` and
-`003_ai_match_analysis.sql` as needed before deploying the updated API. Rebuild
-the backend image so it includes the ML engine and its dependencies:
+The application uses environment variables for database configuration, authentication secrets, and frontend CORS settings.
 
-```powershell
-docker compose build backend
-docker compose up -d
-```
+The backend connects to TiDB Cloud using SSL certificate verification.
 
-To calculate match details for applications submitted before this update, run
-the backfill once after applying migration 003 and installing the updated API
-requirements:
+## 📌 Future Enhancements
 
-```powershell
-Set-Location backend
-python backfill_match_results.py
-```
+- Advanced candidate filtering and recommendations.
+- Improved resume matching and ranking.
+- Automated interview scheduling.
+- Enhanced recruitment analytics.
+- Additional resume formats and document processing capabilities.
 
-This workspace currently has no Git repository or configured GitHub remote.
-The CI workflow is in `.github/workflows/ci.yml` and will run after the project
-is added to a GitHub repository. No remote deployment has been performed.
+## 👩‍💻 Developer
+
+**Bodapati Jahnavi**
+
+B.Tech – Computer Science and Engineering (AI & ML)
+
+[GitHub Profile](https://github.com/jahnavibodapati2020-glitch)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
