@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
     && mkdir -p /app/uploads /app/model-cache \
     && chown -R appuser:appuser /app
 
-COPY --chown=appuser:appuser backend/app.py backend/config.py backend/db.py ./
+COPY --chown=appuser:appuser backend/app.py backend/config.py backend/db.py backend/isrgrootx1.pem ./
 COPY --chown=appuser:appuser ml_engine ./ml_engine
 USER appuser
 
