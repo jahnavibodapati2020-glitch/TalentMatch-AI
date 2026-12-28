@@ -18,15 +18,18 @@ The application provides separate applicant and recruiter accounts, job manageme
 
 ### 1. Landing Page
 
-![TalentMatch AI Landing Page](screenshots/landing-page.png)
+<img width="1657" height="891" alt="image" src="https://github.com/user-attachments/assets/32877dd4-6fba-4c18-b4a3-dd668c99f568" />
+
 
 ### 2. Applicant Dashboard
 
-![Applicant Dashboard](screenshots/applicant-dashboard.png)
+<img width="1438" height="883" alt="image" src="https://github.com/user-attachments/assets/8375ac32-4516-487b-b26e-d696a1f64757" />
+
 
 ### 3. Recruiter Dashboard
 
-![Recruiter Dashboard](screenshots/recruiter-dashboard.png)
+<img width="1376" height="896" alt="image" src="https://github.com/user-attachments/assets/570102a7-89db-4e03-818a-3d4d6ddf691d" />
+
 
 ## ✨ Key Features
 
