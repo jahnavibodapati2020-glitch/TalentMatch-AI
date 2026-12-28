@@ -17,8 +17,10 @@ def get_db_connection():
     }
 
     if Config.DB_HOST not in ("localhost", "127.0.0.1"):
-        print("SSL certificate path:", Config.DB_SSL_CA)
-        print("SSL certificate exists:", os.path.isfile(Config.DB_SSL_CA))
+        print("Current directory:", os.getcwd())
+        print("Config directory:", os.path.dirname(__file__))
+        print("Certificate path:", Config.DB_SSL_CA)
+        print("Backend files:", os.listdir(os.path.dirname(__file__)))
 
         if not os.path.isfile(Config.DB_SSL_CA):
             raise FileNotFoundError(
